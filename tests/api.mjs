@@ -1,0 +1,122 @@
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync,readdirSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import worker from '../server/api.js';
+const db=new DatabaseSync(':memory:');
+db.exec(readFileSync('migrations/0000_volunteer_registrations.sql','utf8'));
+const env={DB:{prepare:q=>({bind:(...args)=>({run:()=>({success:true,meta:db.prepare(q).run(...args)})})})}};
+const site='https://example.org';
+const api=site+'/api/volunteer';
+assert.equal((await worker.fetch(new Request(api),env)).status,405);
+const send=async (data,e=env)=> (await worker.fetch(new Request(api,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)}),e)).status;
+const sample={id:crypto.randomUUID(),'First name':'سارا','Last name':'Example','Email address':'demo@example.org','First language':'Dari','Area of interest':'Other','Preferred contact':'Email','Teaching experience':'No'};
+assert.equal(await send(sample),201);
+assert.equal(await send(sample),201);
+sample.id=crypto.randomUUID();
+sample['Preferred contact']='WhatsApp';
+assert.equal(await send(sample),422);
+sample['Mobile number']='070 123 4567';
+sample['Country code']='+۴۶';
+assert.equal(await send(sample),201);
+assert.equal(await send(sample,{}),503);
+assert.equal(db.prepare('SELECT COUNT(*) AS n FROM volunteer_registrations').get().n,2);
+assert.equal(db.prepare('SELECT phone_code FROM volunteer_registrations WHERE preferred_contact=?').get('WhatsApp').phone_code,'+46');
+console.log('Submission, duplicate, error and validation checks passed');
+db.exec(readFileSync('migrations/0001_contact_messages.sql','utf8'));
+const msg={id:crypto.randomUUID(),'Full name':'Example',Email:'test@example.org',Topic:'General enquiry',Message:'سلام Å'};
+const contact=async (data,e=env)=>worker.fetch(new Request(site+'/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)}),e);
+assert.equal((await (await contact(msg)).json()).received,true);
+assert.equal((await contact(msg)).status,201);
+assert.equal((await contact({...msg,Email:'bad'})).status,422);
+assert.equal((await contact({...msg,Message:' '})).status,422);
+assert.equal((await contact(msg,{})).status,503);
+assert.deepEqual(db.prepare('SELECT message FROM contact_messages').all().map(row=>row.message),[msg.Message]);
+assert.equal((await worker.fetch(new Request(site+'/api/contact'),env)).status,405);
+console.log('Contact checks passed');
+db.exec(readFileSync('migrations/0002_student_registrations.sql','utf8'));
+const bucket=new Map();
+env.BUCKET={put:async(k,v)=>bucket.set(k,v),delete:async k=>bucket.delete(k)};
+const student={first:'آرزو',last:'Test',phone:'+۹۳۷۰۰۱۲۳۴۵۶',email:'demo@example.org',course:'English · Beginner',about:'I want to learn English.'};
+const postStudent=async (fields={},uploads=[],bindings=env)=>{
+ const body=new FormData();
+ for(const [k,v] of Object.entries({...student,id:crypto.randomUUID(),...fields}))body.set(k,v);
+ for(const file of uploads)body.append('files',file);
+ return (await worker.fetch(new Request(site+'/api/student',{method:'POST',body}),bindings)).status;
+};
+const pdf=new File(['%PDF-1.4 test'],'sample.pdf'),photo=new File([new Uint8Array([255,216,255,1])],'photo.jpeg');
+const key=crypto.randomUUID();
+assert.equal(await postStudent({},[new File([],'')]),201);
+assert.equal(await postStudent({id:key},[pdf,photo]),201);
+assert.equal(await postStudent({id:key},[pdf,photo]),201);
+assert.equal(bucket.size,2);
+assert.equal(await postStudent({course:'invalid'}),422);
+assert.equal(await postStudent({phone:' '}),422);
+assert.equal(await postStudent({},[new File(['test'],'test.jpg')]),415);
+assert.equal(await postStudent({},[new File([new Uint8Array(5242881)],'photo.jpg')]),413);
+assert.equal(await postStudent({},[pdf,pdf,pdf,pdf]),413);
+assert.equal(await postStudent({},[pdf],{BUCKET:env.BUCKET}),503);
+assert.equal(await postStudent({},[pdf,photo],{...env,BUCKET:{...env.BUCKET,put:(k,v)=>{if(k.endsWith('.jpg'))throw Error();bucket.set(k,v)}}}),503);
+assert.equal(bucket.size,2);
+assert.equal(db.prepare('SELECT count(*) n FROM student_registrations').get().n,2);
+for(const k of JSON.parse(db.prepare('SELECT file_keys FROM student_registrations WHERE id=?').get(key).file_keys)){
+ assert(bucket.has(k));
+ assert.equal((await worker.fetch(new Request(site+'/'+k),env)).status,404);
+}
+assert.equal((await worker.fetch(new Request(site+'/api/student'),env)).status,405);
+console.log('Student registration, file validation, duplicate handling, privacy and rollback tests passed');
+db.exec(readFileSync('migrations/0003_student_letters.sql','utf8'));
+const sendLetter=async(fields={},uploads=[],bindings=env)=>{
+ const body=new FormData();
+ for(const [k,v] of Object.entries({id:crypto.randomUUID(),...fields}))body.set(k,v);
+ for(const file of uploads)body.append('files',file);
+ return (await worker.fetch(new Request(site+'/api/letters',{method:'POST',body}),bindings)).status;
+};
+const letterID=crypto.randomUUID();
+assert.equal(await sendLetter({message:'  '}),422);
+assert.equal(await sendLetter({message:'سارا',id:letterID}),201);
+assert.equal(await sendLetter({message:'سارا',id:letterID,permission:'yes'},[photo]),201);
+assert.equal(db.prepare('SELECT anonymous_gallery_consent FROM student_letters WHERE id=?').get(letterID).anonymous_gallery_consent,0);
+assert.equal(await sendLetter({permission:'yes'},[pdf,photo]),201);
+assert.equal(await sendLetter({},[new File(['test'],'test.jpg')]),415);
+assert.equal(await sendLetter({},[photo],{BUCKET:env.BUCKET}),503);
+assert.equal(bucket.size,4);
+assert.equal(db.prepare('SELECT count(*) n FROM student_letters').get().n,2);
+for(const k of JSON.parse(db.prepare('SELECT file_keys FROM student_letters WHERE anonymous_gallery_consent=1').get().file_keys)){
+ assert(k.startsWith('student-letters/')&&bucket.has(k));
+ assert.equal((await worker.fetch(new Request(site+'/'+k),env)).status,404);
+}
+assert.equal((await worker.fetch(new Request(site+'/api/letters'),env)).status,405);
+console.log('Letters: privacy defaults, permission, retry, upload and rollback tests passed');
+const purchase={...msg,id:crypto.randomUUID(),Topic:'Student print request',Message:'Print 02 — Reading in blue'};
+assert.equal((await contact(purchase)).status,201);
+assert.equal((await contact(purchase)).status,201);
+assert.equal(db.prepare("SELECT count(*) n FROM contact_messages WHERE topic=? AND message=?").get(purchase.Topic,purchase.Message).n,1);
+console.log('Print request and retry checks passed');
+db.exec(readFileSync('migrations/0004_print_catalog.sql','utf8'));
+const managed={manager:true,DB:{prepare:q=>({
+ all:async()=>({results:db.prepare(q).all()}),
+ bind:(...values)=>({first:async()=>db.prepare(q).get(...values),run:async()=>({success:true,meta:db.prepare(q).run(...values)})})
+})}};
+const ownerHeaders={};
+const prices=(body,headers=ownerHeaders,origin=site)=>worker.fetch(new Request(site+'/api/print-options',{method:body?'PUT':'GET',headers:{Origin:origin,'Content-Type':'application/json',...headers},body:body?JSON.stringify(body):undefined}),{...managed,manager:headers===ownerHeaders});
+const row={photo:1,options:[{size:'A4',price:500},{size:'A3',price:750}],revision:0};
+assert.deepEqual(await (await prices(null,{})).json(),{manage:false,photos:[]});
+assert.equal((await prices(row,{})).status,403);
+assert.equal((await prices(row,{...ownerHeaders,'oai-authenticated-user-email':'visitor@example.org'})).status,403);
+assert.equal((await prices(row,ownerHeaders,'https://other.example')).status,403);
+assert.equal((await prices({...row,options:[{size:'A4',price:-1}]})).status,422);
+for(let photo=1;photo<=4;photo++)assert.equal((await prices({...row,photo})).status,200);
+assert.equal((await prices(row)).status,409);
+const saved=await (await prices()).json();
+assert(saved.manage&&saved.photos.length===4);
+for(let photo=1;photo<=4;photo++)for(let option=0;option<2;option++){
+ const item={...purchase,id:crypto.randomUUID(),photo,option,revision:1,Message:'Test'};
+ assert.equal((await contact(item,managed)).status,201);
+ const {size,price}=row.options[option];
+ assert(db.prepare('SELECT message FROM contact_messages WHERE id=?').get(item.id).message.includes(size+' · '+price+' SEK'));
+}
+assert.equal((await prices({...row,revision:1,options:[]})).status,200);
+assert.equal((await contact({...purchase,id:crypto.randomUUID(),photo:1,option:0,revision:1},managed)).status,409);
+assert.equal((await contact({...purchase,id:crypto.randomUUID(),photo:1,option:-1},managed)).status,201);
+assert.equal((await (await prices(null,{})).json()).photos.find(x=>x.photo===2).options.length,2);
+console.log('Print management access, validation, all four photos, requests and stale edits passed');

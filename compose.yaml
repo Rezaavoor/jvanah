@@ -1,0 +1,13 @@
+services:
+  jvanah:
+    build: .
+    restart: unless-stopped
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set a long random admin password in .env}
+      SITE_URL: ${SITE_URL:-}
+    volumes:
+      - jvanah_data:/data
+    ports:
+      - "127.0.0.1:3000:3000"
+volumes:
+  jvanah_data:

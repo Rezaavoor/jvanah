@@ -1,0 +1,31 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "redirects": [
+    { "source": "/about", "destination": "/#about", "permanent": true },
+    { "source": "/support", "destination": "/#donate", "permanent": true },
+    { "source": "/whatwedo", "destination": "/#programs", "permanent": true },
+    { "source": "/become-a-member", "destination": "/#work", "permanent": true },
+    { "source": "/posts/voice-for-womens-education-photo-exhibition", "destination": "/#event-exhibition", "permanent": true },
+    { "source": "/posts/jvanah-human-rights-diploma", "destination": "/#event-diploma", "permanent": true },
+    { "source": "/posts/women-in-afghanistan-lecture", "destination": "/#event-lecture", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://railway-address-not-set.invalid/api/:path*" },
+    { "source": "/admin", "destination": "https://railway-address-not-set.invalid/admin/" },
+    { "source": "/admin/(.*)", "destination": "https://railway-address-not-set.invalid/admin/$1" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    }
+  ]
+}
