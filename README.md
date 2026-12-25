@@ -4,12 +4,12 @@ The site is ready to run as one Node.js web service. It includes the handwritten
 
 ## Hosting on Vercel and Railway
 
-Vercel serves everything in public/. It passes /api/ and /admin/ requests to one Railway service that runs server/main.js and stores the data. vercel.json and railway.json hold the settings. This setup replaces steps 2 to 5 of the next section.
+Vercel serves everything in public/. It passes /api/ and /admin/ requests to one Railway service that runs server/main.js and stores the data. vercel.json holds the Vercel settings. The Railway settings live in its dashboard. This setup replaces steps 2 to 5 of the next section.
 
-1. In Railway, create a service from this repository and select the branch to deploy. Attach a volume at /data.
-2. Set these Railway variables: ADMIN_PASSWORD (a unique random password of at least 20 characters), DATA_DIR=/data, RAILWAY_RUN_UID=0 (lets the app write to the volume) and SITE_URL.
+1. In Railway, create a service from this repository and select the branch to deploy. Attach a volume at /data. Set the healthcheck path to /health.
+2. Set these Railway variables: ADMIN_PASSWORD (a unique random password of at least 20 characters), DATA_DIR=/data, PORT=8080, RAILWAY_RUN_UID=0 (lets the app write to the volume) and SITE_URL.
 3. SITE_URL is the exact address visitors use, with no trailing slash. Use the Vercel preview address while testing and https://www.jvanah.se when live. Forms on any other address are rejected.
-4. Generate a Railway domain. Replace railway-address-not-set.invalid in all three rewrites in vercel.json with it, then commit and push.
+4. Generate a Railway domain with target port 8080. If it changes, update all three rewrites in vercel.json, then commit and push.
 5. On the Vercel address, submit every form, upload files, open /admin/, then restart Railway and confirm the records remain.
 6. Before launch, remove the test records, set SITE_URL to https://www.jvanah.se, and merge. Make sure Railway deploys the merged branch.
 

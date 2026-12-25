@@ -14,9 +14,9 @@
     { "source": "/posts/women-in-afghanistan-lecture", "destination": "/#event-lecture", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://railway-address-not-set.invalid/api/:path*" },
-    { "source": "/admin", "destination": "https://railway-address-not-set.invalid/admin/" },
-    { "source": "/admin/(.*)", "destination": "https://railway-address-not-set.invalid/admin/$1" }
+    { "source": "/api/:path*", "destination": "https://jvanah-production.up.railway.app/api/:path*" },
+    { "source": "/admin", "destination": "https://jvanah-production.up.railway.app/admin/" },
+    { "source": "/admin/(.*)", "destination": "https://jvanah-production.up.railway.app/admin/$1" }
   ],
   "headers": [
     {
