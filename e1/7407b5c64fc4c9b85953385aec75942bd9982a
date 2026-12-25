@@ -1,0 +1,69 @@
+.dockerignore
+  s_e526e98c9e0c98::t_6438ee6c4a80fb 1-8
+.env.example
+  s_e526e98c9e0c98::t_77e8713e3734ee 1-5
+.github/workflows/check.yml
+  s_e526e98c9e0c98::t_ee2f2018d68703 1-13
+.gitignore
+  s_e526e98c9e0c98::t_14b1bd833ece36 1-8,10-11
+.nvmrc
+  s_e526e98c9e0c98::t_4f6dc61a7f67d6 1
+Dockerfile
+  s_e526e98c9e0c98::t_6069702032fd80 1-12
+README.md
+  s_e526e98c9e0c98::t_72c1ffc65fdc0e 1-50
+compose.yaml
+  s_e526e98c9e0c98::t_52d4b88d162f74 1-13
+migrations/0000_volunteer_registrations.sql
+  s_e526e98c9e0c98::t_c3ed1235e79775 1-16
+migrations/0001_contact_messages.sql
+  s_e526e98c9e0c98::t_380c7da853cc68 1-8
+migrations/0002_student_registrations.sql
+  s_e526e98c9e0c98::t_af55998cef608c 1-11
+migrations/0003_student_letters.sql
+  s_e526e98c9e0c98::t_5938a7bd6c36f6 1-7
+migrations/0004_print_catalog.sql
+  s_e526e98c9e0c98::t_e27a280f829a77 1-5
+migrations/0005_newsletter.sql
+  s_e526e98c9e0c98::t_a02b123d91b059 1-6
+migrations/meta/_journal.json
+  s_e526e98c9e0c98::t_b307195bdc926f 1
+package-lock.json
+  s_e526e98c9e0c98::t_07c345260d19a2 11
+package.json
+  s_e526e98c9e0c98::t_f6aada4385d075 3,5-7
+public/Caveat-license.txt
+  s_e526e98c9e0c98::t_dff9078c675898 1-93
+public/Noto-license.txt
+  s_e526e98c9e0c98::t_3f413aa794a9d6 1-5,7-14,16-28,30-37,39-152,154-155
+railway.json
+  s_e526e98c9e0c98::t_0dacccc4707ad5 1-7
+server/api.js
+  s_e526e98c9e0c98::t_ff9e2c7ed7d821 1-144
+server/main.js
+  s_e526e98c9e0c98::t_7d7e00ea0db02d 1-135
+server/newsletter.js
+  s_e526e98c9e0c98::t_f55ad9d26acb41 1-30
+tests/api.mjs
+  s_e526e98c9e0c98::t_12aad2fa0c44c0 1-122
+tests/site.mjs
+  s_e526e98c9e0c98::t_f4b0f7c9b2e35b 1-100
+vercel.json
+  s_e526e98c9e0c98::t_cc4a591a5763c2 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e17407b5c64fc4c9b85953385aec75942bd9982a",
+  "prompts": {},
+  "sessions": {
+    "s_e526e98c9e0c98": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00bf7bb2-5147-4dd2-9392-ba474a45697a",
+        "model": "unknown"
+      },
+      "human_author": "Reza <reza.avoor@gmail.com>"
+    }
+  }
+}
