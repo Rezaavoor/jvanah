@@ -1,0 +1,21 @@
+README.md
+  s_e526e98c9e0c98::t_f6c6c0b84e253c 7,9-10,12
+vercel.json
+  s_e526e98c9e0c98::t_7cd196c52fd18a 17-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b4e700991d21af4768b516937f4f544e502c7386",
+  "prompts": {},
+  "sessions": {
+    "s_e526e98c9e0c98": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00bf7bb2-5147-4dd2-9392-ba474a45697a",
+        "model": "unknown"
+      },
+      "human_author": "Reza <reza.avoor@gmail.com>"
+    }
+  }
+}
