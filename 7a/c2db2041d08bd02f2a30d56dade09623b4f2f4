@@ -1,0 +1,47 @@
+.vercelignore
+  s_e526e98c9e0c98::t_46f880d5597ac4 1
+ADMIN-GUIDE.md
+  s_e526e98c9e0c98::t_423dc80223e171 1-39
+README.md
+  s_e526e98c9e0c98::t_675a3bdc06d5f0 1,5-8,11,16,32-33,36-37,40-41,47-51
+migrations/0006_content.sql
+  s_e526e98c9e0c98::t_9b8cdb05157ec8 1-6
+package.json
+  s_e526e98c9e0c98::t_89ca26d2b86569 7
+public/index.html
+  s_e526e98c9e0c98::t_e63a0db05db981 904-912,916,1055,1130,1172,1211,1253,1273-1274,1311,1329,1376,1403-1435
+server/admin.html
+  s_e526e98c9e0c98::t_c082fcf150a99f 1-200
+server/api.js
+  s_e526e98c9e0c98::t_47b0f9c98f10c4 10,19,54,59,105
+server/main.js
+  s_e526e98c9e0c98::t_91c1ce4bd69f90 1-2,61-62,76-84,91,93-96,102,108,112,125,133-136,138,142
+server/manage.js
+  s_e526e98c9e0c98::t_a978c334693538 1-140
+server/render.js
+  s_e526e98c9e0c98::t_c8353d9c7dd4bc 1-85
+tests/content.mjs
+  s_e526e98c9e0c98::t_cf7d195872b1d7 1-74
+tests/dashboard.mjs
+  s_e526e98c9e0c98::t_b4b36e51f9b6bc 1-28
+tests/site.mjs
+  s_e526e98c9e0c98::t_97893d6c56c270 23,32,57-58,62,65,91
+vercel.json
+  s_e526e98c9e0c98::t_76b2b89ee4dc63 17-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7ac2db2041d08bd02f2a30d56dade09623b4f2f4",
+  "prompts": {},
+  "sessions": {
+    "s_e526e98c9e0c98": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00bf7bb2-5147-4dd2-9392-ba474a45697a",
+        "model": "unknown"
+      },
+      "human_author": "Reza <reza.avoor@gmail.com>"
+    }
+  }
+}
