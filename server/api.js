@@ -7,7 +7,7 @@ async function prices(request,env){
  try{
   if(request.method==='GET'){
    const {results}=await env.DB.prepare('SELECT photo,options,revision FROM print_catalog').all();
-   return respond({manage,photos:results.map(r=>({...r,options:JSON.parse(r.options)}))});
+   return respond({manage,photos:results.filter(r=>!env.names||env.names.has(r.photo)).map(r=>({...r,options:JSON.parse(r.options)}))});
   }
   if(request.method!=='PUT')return reply(405);
   if(!manage||request.headers.get('Origin')!==new URL(request.url).origin)return reply(403);
@@ -16,7 +16,7 @@ async function prices(request,env){
   let body;
   try{body=await request.json()}catch{return reply(400)}
   const {photo,options,revision}=body||{};
-  if(!Number.isInteger(photo)||photo<1||photo>4||!Number.isSafeInteger(revision)||revision<0||
+  if(!Number.isInteger(photo)||photo<1||(env.names?!env.names.has(photo):photo>4)||!Number.isSafeInteger(revision)||revision<0||
      !Array.isArray(options)||options.length>10||options.some(o=>typeof o?.size!=='string'||!o.size.trim()||o.size.length>40||
        /[<>\u0000-\u001f]/.test(o.size)||!Number.isInteger(o.price)||o.price<1||o.price>999999)||
      new Set(options.map(o=>o.size.trim().toLowerCase())).size!==options.length)return reply(422);
@@ -51,12 +51,12 @@ async function register(request,env,contact=false){
        typeof data.id!=='string'||!/^[a-f0-9-]{36}$/i.test(data.id))return reply(422);
     try{
       if(values[2]==='Student print request'&&data.photo!==undefined){
-        if(!Number.isInteger(data.photo)||data.photo<1||data.photo>4)return reply(422);
+        if(!Number.isInteger(data.photo)||data.photo<1||(env.names?!env.names.has(data.photo):data.photo>4))return reply(422);
         const row=await env.DB.prepare('SELECT options,revision FROM print_catalog WHERE photo=?').bind(data.photo).first();
         const choices=JSON.parse(row?.options||'[]');
         if(data.option!==-1&&((row?.revision||0)!==data.revision||!Number.isInteger(data.option)||!choices[data.option]))return reply(409);
         const choice=choices[data.option];
-        values[3]='Print 0'+data.photo+' — '+printNames[data.photo-1]+'\n'+(choice?choice.size+' · '+choice.price+' SEK':'Quote requested')+'\n'+values[3];
+        values[3]='Print 0'+data.photo+' — '+(env.names?.get(data.photo)??printNames[data.photo-1])+'\n'+(choice?choice.size+' · '+choice.price+' SEK':'Quote requested')+'\n'+values[3];
       }
       const result=await env.DB.prepare('INSERT INTO contact_messages (id,full_name,email,topic,message) VALUES (?,?,?,?,?) ON CONFLICT(id) DO NOTHING').bind(data.id,...values).run();
       return reply(result.success?201:503);
@@ -102,7 +102,7 @@ async function student(request,env,letter=false){
     sql='INSERT INTO student_registrations (id,course,first_name,last_name,phone,email,about,file_keys) VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING';
   const [,course,,,phone,email]=fields;
   if(fields.some((v,i)=>!v||v.length>[36,100,80,80,30,254,1200][i])||
-    !courseOptions.includes(course)||
+    !(env.courses||courseOptions).includes(course)||
     !/^\+?\d{7,15}$/.test(digits(phone).replace(/[\s().-]/g,''))||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return reply(422);
   }

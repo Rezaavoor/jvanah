@@ -4,5 +4,5 @@
   "version": "1.0.0",
   "type": "module",
   "engines": {"node": ">=24.14.0 <25"},
-  "scripts": {"start":"node server/main.js","test":"node tests/api.mjs && node tests/site.mjs"}
+  "scripts": {"start":"node server/main.js","test":"node tests/api.mjs && node tests/site.mjs && node tests/content.mjs && node tests/dashboard.mjs"}
 }

@@ -1,0 +1,200 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JVANAH · Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#143e31;font:16px/1.5 system-ui,sans-serif;--g:#123f31;--line:#e4e6dc;--gray:#586b62}button,input,textarea,select{font:inherit;color:inherit}button{background:none;border:none;cursor:pointer;padding:0;text-align:inherit}button:hover{filter:brightness(.91);text-decoration:underline;text-underline-offset:4px}svg{width:20px;height:20px;vertical-align:middle;flex:none}aside{background:var(--g);position:fixed;inset:0 auto 0 0;width:241px;overflow:auto;padding:28px 17px;color:#fffef4;z-index:5}aside img{filter:brightness(0) invert(98%) sepia(10%);width:119px;display:block;margin:auto auto 30px}aside button{display:flex;width:100%;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:15px;margin-bottom:2px;color:#e4eee6}aside button.active,aside button:hover{background:#315c4d;color:white;text-decoration:none}aside small{margin:24px 12px 9px;color:#bbd1c6}small{display:block;font-size:11px;font-weight:650;letter-spacing:1.55px;text-transform:uppercase}aside b{margin-left:auto;background:#f4ecd8;color:var(--g);border-radius:100px;padding:0 7px;font-size:13px}main{margin-left:241px}header,.line,.row,.actions{display:flex;align-items:center;gap:12px}header{background:#fffef9;padding:16px 4%;border-bottom:1px solid var(--line);font-size:14px}header strong{margin-right:auto}.demo,.tag{font-size:13px;border-radius:20px;background:#f4ead4;color:#744f20;font-weight:550;padding:4px 11px}.avatar{display:grid;place-items:center;flex:none;width:40px;height:40px;background:#e5eee4;border-radius:50%;font-size:14px;font-weight:600}.a1{background:#f4e8d5;color:#795132}.a2{background:#e8eaf2;color:#435370}.a3{background:#f3e5e0;color:#7a4e40}
+section{padding:36px 4%;max-width:1450px;margin:auto}h1,h2,h3,p{margin:0}h1,h2{font:normal 42px/1.16 Georgia,serif;letter-spacing:-.03em}h2{font-size:26px}p{color:var(--gray);margin-top:8px}h3{font-size:17px}article,.card{background:#fffefa;border:1px solid var(--line);border-radius:15px;overflow:hidden}.stats,.columns,.photos{display:grid;gap:18px;margin:26px 0;grid-template-columns:repeat(4,1fr)}.card{padding:20px;display:flex;flex-direction:column;gap:9px;align-items:start}.card span{font-size:15px;font-weight:550}.card strong{font:36px Georgia}.card .line{justify-content:space-between;width:100%}.card:hover,.row:hover{background:#f0f4eb;filter:none;text-decoration:none}.columns{grid-template-columns:minmax(0,1.9fr) minmax(270px,1fr);align-items:start}.line{justify-content:space-between}.pad{padding:23px}.row{width:100%;padding:17px 22px;border-top:1px solid var(--line)}.row div{flex:1;min-width:0}.row em,.sub{display:block;color:var(--gray);font:14px/1.5 system-ui}.row strong{font-size:15px}.row .tag{background:#e7efe4;color:#28543a}.row .tag.read{color:var(--gray);background:#f1f1eb}.text{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}.pic{width:100%;height:210px;object-fit:cover;display:block;border-radius:9px;margin:18px 0}.btn{padding:12px 17px;background:var(--g);color:white;border-radius:8px;text-align:center;font-size:15px;font-weight:600}.outline{background:transparent;color:var(--g);border:1px solid #90a49a}.actions{flex-wrap:wrap;margin:20px 0}.wide{width:100%;margin-top:18px}input,textarea,select{width:100%;padding:12px;border:1px solid #ccd4ca;border-radius:7px;background:#fff;min-width:0}textarea{min-height:110px;resize:vertical}label{display:block;margin-top:16px;font-weight:500}label input,label textarea,label select{display:block;margin-top:6px;font-weight:400}.actions input{flex:1;min-width:150px}.actions select{width:auto}.photos{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.photos .pic{margin:0 0 15px;height:235px}.photos .pad{padding:15px}dialog{border:none;background:#fffdf7;color:inherit;border-radius:15px;width:min(520px,94%);max-height:90dvh;padding:26px}dialog::backdrop,#veil{background:#06251db3}dialog p{white-space:pre-line;overflow-wrap:anywhere}dialog h2{margin-top:20px}dialog .pic{height:260px}hr{border:none;border-top:1px solid var(--line);margin:18px 0}.mobile,#veil{display:none}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--g);border-radius:9px;padding:13px 20px;color:white;z-index:8;width:max-content;max-width:92vw}#toast:empty{display:none}.paper{font:21px/1.6 Georgia,serif;background:#f6f1e4;padding:20px;color:#284f41}.muted{font-size:14px;color:var(--gray)}.hide{display:none}
+@media(max-width:1050px){.columns{grid-template-columns:1fr}.stats{gap:10px}.card{padding:14px}.card span{font-size:14px}}
+@media(max-width:900px){main{margin:0}aside{display:none}body.open aside,body.open #veil{display:block}#veil{position:fixed;inset:0;z-index:4}.mobile{display:block}header{padding:12px 5%;position:sticky;top:0;z-index:2}header button{padding:7px}aside .mobile{position:absolute;right:9px;top:9px;width:auto}}
+@media(max-width:620px){.stats{grid-template-columns:1fr 1fr;margin:21px 0}.card{gap:6px}.card strong{font-size:29px}.card .avatar{width:31px;height:31px}.card svg{width:17px}h1{font-size:34px}h2{font-size:23px}section{padding:24px 5%}.pad{padding:18px 15px}.row{padding:14px 12px;gap:9px}.row .avatar{width:35px;height:35px;font-size:12px}.row em{font-size:13px}.row strong{font-size:14px}.row .tag{padding:3px 8px;font-size:12px}.row>svg,header .avatar{display:none}.columns{margin-top:20px}header strong{font-size:14px}header{gap:6px}.demo{font-size:12px}.actions>*{flex-grow:1}.photos{grid-template-columns:1fr 1fr;gap:10px}.photos .pic{height:145px}.photos .pad{padding:10px}.photos h3{font-size:15px}.photos .btn{font-size:14px;padding:10px 4px}dialog{padding:20px}}
+a{color:inherit;text-underline-offset:3px}input,textarea,select{background:white}h2,h3,p,.row div{overflow-wrap:anywhere}dialog{width:min(625px,94%)}.bar{display:flex;flex-wrap:wrap;gap:12px;padding:12px 4%;align-items:center;background:#f3ecdb}.bar span{margin-right:auto}.bar .btn{padding:9px 16px}.tabs{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}.tabs button{padding:8px 14px;border:1px solid #becbbf;border-radius:22px}.tabs button.chosen{background:#164332;color:white}.tools{margin-top:12px;display:flex;flex-wrap:wrap;gap:15px;font-size:14px}.tools button{text-decoration:underline;text-underline-offset:3px}.warn,#error{color:#993324}.photos .pic{object-fit:contain;background:#f6f3eb}.row{text-align:left}.formline{display:flex;align-items:center;gap:12px}input[type=checkbox]{width:auto;display:inline;margin:0 6px}details{border-bottom:1px solid #deded5;padding:14px 0}summary{cursor:pointer;overflow-wrap:anywhere}textarea{min-height:84px}.save{position:sticky;bottom:-26px;background:#fffdf7;padding:12px 0;z-index:1}.save .btn{margin-top:0}button:disabled{opacity:.55;cursor:wait}#error{position:sticky;top:0;background:#fffdf7;z-index:2}#error:not(:empty){padding:12px 0}.photos .pad{display:flex;flex-direction:column}.photos .tools{margin-top:auto;padding-top:16px}.quiet{font-size:14px;color:#51665a;margin-top:8px}.box{max-width:780px}.photos .btn{margin-top:auto}.bar[hidden]{display:none}aside img{max-height:88px;object-fit:contain}header{flex-wrap:wrap}#modal input[type=file]{padding:6px}#modal{overscroll-behavior:contain}.bar a{text-decoration:none}#toast{max-width:90vw}details[open] summary{font-weight:bold}button:focus-visible,a:focus-visible{outline:2px solid #b48528;outline-offset:3px}
+</style>
+<body><div id="veil" onclick="toggleMenu()"></div><aside id="nav"></aside><main><header><button id="menu" class="mobile" aria-label="Open menu" onclick="toggleMenu()">☰</button><strong>JVANAH Admin</strong><span id="flag" class="demo">Loading</span><button aria-label="Publishing history" title="Publishing history" onclick="versions()" id="reset">↺</button><span class="avatar">JA</span></header><div class="bar" id="bar" hidden><span>Unpublished changes</span><a id="preview" target="_blank" rel="noopener" href="/admin/preview">Preview draft</a><button class="btn" onclick="publish()">Publish changes</button></div><section id="screen"></section></main>
+<dialog id="modal"></dialog><div role="status" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const paths=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 5h18v14H3z M3 6l9 7 9-7','M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M17 4q6 3 0 6 M18 14q4 1 4 6','M2 9l10-5 10 5-10 5z M6 11v6q6 5 12 0v-6 M22 9v8','M4 20l5-1L21 7l-4-4L5 15z M14 6l4 4 M12 21h9','M4 6h16v15H4z M4 11h16 M9 11v10 M8 3h8','M3 4h18v16H3z M3 16l5-5 5 5 4-4 4 4 M14 8h1v1h-1z','M3 7l9-4 9 4v14H3z M9 21v-8h6v8','M3 4h18v16H3z M3 9h18 M7 2v4 M17 2v4 M7 14h4','M9 6l6 6-6 6','M3 8h18 M3 15h18','M4 10a8 8 0 1 1 1 7 M4 4v6h6','M4 6h16 M4 12h16 M4 18h16 M8 4v4 M16 10v4 M9 16v4'];
+const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>';
+$('menu').innerHTML=icon(10);$('reset').innerHTML=icon(11);
+const tabs=['Overview','Inbox','Volunteers','Students','Student letters','Partnerships','Print requests','Newsletter','Homepage','Photo gallery','Our team','Events & articles','Settings','Courses','Page text','History'],icons=[0,1,2,3,4,5,6,1,7,6,2,8,12,3,4,11];
+function toggleMenu(){document.body.classList.toggle('open')}
+function notify(t){$('toast').textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',2900)}
+function closeBox(){$('modal').close()}
+function box(title,inner){$('modal').innerHTML='<div class="line"><small>JVANAH · Admin</small><button aria-label="Close" onclick="closeBox()" style="font-size:26px;line-height:1;padding:5px">×</button></div><h2>'+esc(title)+'</h2><div id="error" role="alert"></div>'+inner;$('modal').showModal();$('modal').scrollTop=0}
+let state,model,tab=0,stats=[],rows=[],page=0,serial=0,toastTimer,delay,writing=false;
+const statuses=['New','Reviewed','In progress','Archived'];
+const groups={photos:'Gallery photo',team:'Team member',events:'Event',articles:'Article',courses:'Course'};
+const names={home:'Homepage',about:'Our story and mission',work:'Student registration',impact:'Student gallery and letters',volunteer:'Volunteer registration',partner:'Partner with us','contact-page':'Contact',updates:'News and events',policy:'Privacy and safeguarding',welcome:'Welcome pop-up'};
+const routes=['','','','','','','','','home','impact','about','updates','home','work','home','home'];
+function url(x){return x?'/'+(x.startsWith('media/')?'admin/':'')+x:''}
+function pic(x,pos=50){return x?'<img loading="lazy" class="pic" src="'+esc(url(x))+'" style="object-position:50% '+pos+'%" alt="">':''}
+async function request(path='',data){
+ const file=data instanceof Blob;
+ const r=await fetch('/admin/manage'+path,data?{method:'POST',headers:{'Content-Type':file?data.type:'application/json'},body:file?data:JSON.stringify(data)}:{});
+ if(!r.ok)throw Error((await r.text()).slice(0,200)||'Unable to save. Reload and try again.');
+ return r.json()
+}
+function trouble(e){if($('modal').open&&$('error'))$('error').textContent=e.message;else notify(e.message)}
+window.addEventListener('unhandledrejection',e=>trouble(e.reason));
+async function guard(fn){
+ if(writing)return;writing=true;
+ const buttons=[...$('modal').querySelectorAll('button:not(:disabled)')];buttons.forEach(b=>b.disabled=true);
+ try{await fn()}catch(e){trouble(e)}finally{writing=false;buttons.forEach(b=>b.disabled=false)}
+}
+$('modal').addEventListener('cancel',e=>{if(writing)e.preventDefault()});
+function count(i,k='total'){return stats.filter(s=>i===1?s.kind!==7:s.kind===i).reduce((a,b)=>a+b[k],0)}
+function nav(){
+ $('nav').innerHTML='<button class="mobile" onclick="toggleMenu()" aria-label="Close menu">✕</button><img alt="JVANAH" src="'+esc(url(model.logo))+'">'+[0,1,2,3,4,5,6,7,8,9,10,11,13,14,12,15].map(i=>(i===1?'<small>Submissions</small>':i===8?'<small>Website</small>':'')+'<button class="'+(tab===i?'active':'')+'" onclick="go('+i+')">'+icon(icons[i])+tabs[i]+(i===1&&count(1,'fresh')?'<b>'+count(1,'fresh')+'</b>':'')+'</button>').join('');
+ $('flag').textContent=state.pending?'Draft saved':'Live content';
+ $('bar').hidden=!state.pending;$('preview').href='/admin/preview#'+(routes[tab]||'home');
+}
+async function update(action,extra={}){
+ state=await request('',{version:state.version,action,...extra});model=state.model;
+ closeBox();await go(tab);notify(action==='publish'?'Website updated':action==='discard'?'Draft discarded':'Draft saved. Preview before publishing.');
+}
+const save=m=>update('save',{model:m});
+function publish(){box('Publish all changes?','<p>This makes the shared draft visible on the website. The previous version will be saved in History.</p><button class="btn wide" onclick="guard(()=>update(\'publish\'))">Publish website</button>')}
+function versions(){if(state)go(15)}
+function historyView(){
+ return '<p>Restore an earlier website as a draft. Publishing it will replace the current content. Inbox records and print prices stay unchanged.</p><div class="actions">'+(state.pending?'<button class="btn outline" onclick="discard()">Discard shared draft</button>':'')+'<a href="/" target="_blank" rel="noopener">View website</a></div><article>'+state.history.map(r=>'<button class="row" onclick="restore('+r.id+')"><div>Version '+r.id+'<em>Replaced '+r.created+' UTC</em></div>Restore as draft</button>').join('')+(!state.history.length?'<p class="pad">Earlier versions appear after you publish.</p>':'')+'</article>'
+}
+function discard(){if(confirm('Discard all unpublished edits?'))guard(()=>update('discard'))}
+function restore(id){if(confirm('Replace the shared draft with this version?'))guard(()=>update('restore',{id}))}
+function list(items){return items.map((r,i)=>'<button class="row" onclick="readItem('+i+')"><span class="avatar a'+i%4+'">'+esc(r.name.split(' ').map(s=>s[0]).join('').slice(0,2).toUpperCase())+'</span><div><strong>'+esc(r.name)+'</strong><em>'+esc(r.subject||tabs[r.kind])+' · '+esc(r.submitted_at.slice(0,10))+'</em></div><span class="tag '+(r.status==='New'?'':'read')+'">'+esc(r.status)+'</span>'+icon(9)+'</button>').join('')||'<p class="pad">No submissions here yet.</p>'}
+function overview(){
+ return '<h1>Overview</h1><p>'+count(1,'fresh')+' new submissions to review.</p><div class="stats">'+[2,3,4,5].map((k,i)=>'<button class="card" onclick="go('+k+')"><div class="line"><strong>'+count(k)+'</strong><i class="avatar a'+i+'">'+icon(icons[k])+'</i></div><span>'+tabs[k]+'</span></button>').join('')+'</div><div class="columns"><article><div class="pad line"><h2>Recent inbox</h2><button class="text" onclick="go(1)">View all</button></div>'+list(rows.slice(0,6))+'</article><article class="pad"><div class="line"><h2>Homepage</h2>'+icon(7)+'</div>'+pic(model.hero,model.position)+'<h3>'+esc(model.texts.home[0][0])+'</h3><button class="btn wide" onclick="home()">Change photo</button><button class="text wide" style="text-align:center" onclick="go(9)">Manage gallery</button></article></div>'
+}
+function search(n=0){clearTimeout(delay);delay=setTimeout(()=>loadRows(n),230)}
+async function loadRows(n=0){
+ const token=++serial;
+ const data=await request('?'+new URLSearchParams({kind:tab,page:n,q:$('query')?.value||'',status:$('filter')?.value||''}));
+ if(token!==serial)return;
+ stats=data.counts;rows=data.rows;page=n;nav();
+ if(tab===0){$('screen').innerHTML=overview();return}
+ $('results').innerHTML=list(rows.slice(0,25));
+ $('pages').innerHTML=(page?'<button class="text" onclick="loadRows(page-1)">Newer</button>':'')+(rows.length>25?'<button class="text" onclick="loadRows(page+1)">Older</button>':'')
+}
+async function readItem(i){
+ const item=rows[i],r=await request('?'+new URLSearchParams({section:item.section,id:item.id}));
+ const files=JSON.parse(r.file_keys||'[]');
+ box(item.name,'<p>'+esc(item.submitted_at)+' UTC · '+esc(item.kind===1?'Contact':tabs[item.kind])+'</p><hr>'+Object.entries(r).filter(([k,v])=>v!==''&&v!==null&&!['id','submitted_at','file_keys','status','note'].includes(k)).map(([k,v])=>'<p><strong style="text-transform:capitalize">'+esc(k.replaceAll('_',' '))+'</strong><br><span dir="auto">'+(k==='anonymous_gallery_consent'?(v?'Anonymous sharing allowed after review':'Private only'):esc(v))+'</span></p>').join('')+files.map((f,i)=>'<p><a href="/admin/files/'+esc(f)+'">Download attachment '+(i+1)+'</a></p>').join('')+(r.email?'<p><a href="mailto:'+encodeURIComponent(r.email).replace('%40','@')+'">Reply by email</a></p>':'')+(item.kind===7?'<button id="unsub" class="btn outline wide">Remove subscriber</button>':'<label>Status<select id="status">'+statuses.map(x=>'<option '+(x===item.status?'selected':'')+'>'+x+'</option>').join('')+'</select></label><label>Private team note<textarea maxlength="4000" id="note">'+esc(r.note)+'</textarea></label><button class="btn wide" id="review">Save changes</button>'));
+ if(item.kind===7)$('unsub').onclick=()=>guard(async()=>{if(!confirm('Remove this subscriber?'))return;const res=await fetch('/admin/unsubscribe/'+item.id,{method:'POST'});if(!res.ok)throw Error('Could not remove.');closeBox();await loadRows()});
+ else $('review').onclick=()=>guard(async()=>{await request('',{action:'review',section:item.section,id:item.id,status:$('status').value,note:$('note').value});closeBox();await loadRows(page);notify('Updated in the private inbox')})
+}
+function field(key,label,value,multi=false,max=16000){
+ return '<label>'+esc(label)+(multi?'<textarea':'<input')+' dir="auto" maxlength="'+max+'" id="'+key+'" '+(multi?'>'+esc(value)+'</textarea>':'value="'+esc(value)+'">')+'</label>'
+}
+function trFields(id,label,t,multi=false,max=16000){
+ return field(id+'0',label,t[0],multi,max)+'<details><summary>Swedish and Dari</summary>'+field(id+'1','Swedish',t[1],multi,max)+field(id+'2','Dari',t[2],multi,max)+'</details>'
+}
+const val=id=>$(id).value.trim(),tri=id=>[0,1,2].map(n=>val(id+n));
+function highlights(){
+ const option=id=>'<option value="">None</option>'+model.photos.map(x=>'<option value="'+x.id+'" '+(x.id===id?'selected':'')+'>'+esc(x.title[0])+'</option>').join('');
+ editBox('Featured photographs',model.featured.map((id,i)=>'<label>Homepage photo '+(i+1)+'<select id="feat'+i+'">'+option(id)+'</select></label>').join('')+'<hr><h3>Student achievements</h3>'+model.highlights.map((x,i)=>upload('highlight'+i,'Exhibition photo '+(i+1),x)).join(''),async m=>{
+ m.featured=[0,1].map(i=>Number(val('feat'+i))||null);
+ if(!m.featured[0]&&m.featured[1])m.featured.reverse();
+ for(let i=0;i<3;i++)m.highlights[i]=await readPhoto('highlight'+i,m.highlights[i])
+ })
+}
+async function library(id){
+ const holder=$(id+'library');
+ if(holder.innerHTML){holder.innerHTML='';return}
+ const items=await request('?images=1');
+ holder.innerHTML=items.map(x=>'<button type="button" aria-label="Select image" style="margin:3px" data-img="media/'+esc(x.id)+'"><img loading="lazy" width="72" height="72" style="object-fit:cover" src="/admin/media/'+esc(x.id)+'"></button>').join('')||'<p class="quiet">Uploaded images will appear here.</p>';
+ holder.querySelectorAll('button').forEach(b=>b.onclick=()=>{const input=$(id);input.value='';input.dataset.path=b.dataset.img;$(id+'pic').innerHTML=pic(b.dataset.img);holder.innerHTML=''})
+}
+function upload(id,label,x){
+ return '<label>'+esc(label)+'</label><div id="'+id+'pic">'+pic(x)+'</div><button class="text" type="button" onclick="library(&quot;'+id+'&quot;)">Choose from recent uploads</button><div id="'+id+'library"></div><input aria-label="'+esc(label)+'" type="file" id="'+id+'" accept="image/png,image/jpeg,image/webp"><div class="quiet">'+(x?'Leave empty to keep the current image.':'JPG, PNG or WebP')+'</div>'
+}
+async function readPhoto(id,x){
+ const file=$(id).files[0];if(!file)return $(id).dataset.path||x;
+ if(file.size>24000000||!['image/jpeg','image/webp','image/png'].includes(file.type))throw Error('Choose a JPG, WebP or PNG up to 24 MB.');
+ const img=new Image();img.src=URL.createObjectURL(file);
+ try{
+  await img.decode();const canvas=document.createElement('canvas'),ratio=Math.min(1,2200/Math.max(img.naturalWidth,img.naturalHeight));
+  canvas.width=Math.round(img.naturalWidth*ratio);canvas.height=Math.round(img.naturalHeight*ratio);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+  const blob=await new Promise(r=>canvas.toBlob(r,id==='logo'||id==='leaf'?'image/png':'image/jpeg',.91));
+  if(!blob||blob.size>6000000)throw Error('Choose a smaller image.');
+  return (await request('',blob)).img
+ }finally{URL.revokeObjectURL(img.src)}
+}
+function editBox(title,body,commit){
+ box(title,'<p class="muted">Save a draft, preview it, then publish when ready. Blank translations use English.</p>'+body+'<div class="save"><button id="apply" class="btn wide">Save draft</button></div>');
+ $('modal').querySelectorAll('input[type=file]').forEach(input=>input.onchange=()=>{
+ const file=input.files[0];if(!file)return;
+ delete input.dataset.path;const reader=new FileReader();const target=$(input.id+'pic');
+ reader.onload=()=>{const im=new Image();im.className='pic';im.style.objectFit='contain';im.src=reader.result;target.replaceChildren(im)};
+ if(file.size<=24000000)reader.readAsDataURL(file);
+ });
+ $('apply').onclick=()=>guard(async()=>{const data=structuredClone(model);await commit(data);await save(data)})
+}
+function home(){
+ editBox('Edit homepage',upload('hero','Background photograph',model.hero)+field('alt','Photo description',model.alt,false,500)+'<label>Fit<select id="fit"><option value="contain">Show full photograph</option><option value="cover">Fill frame</option></select></label><label>Vertical position when cropped<input type="range" min="0" max="100" id="pos" value="'+model.position+'"></label>'+trFields('line','Opening line',model.texts.home[0])+trFields('intro','Introduction',model.texts.home[1],true),async m=>{
+ m.hero=await readPhoto('hero',m.hero);m.alt=val('alt');m.fit=val('fit');m.position=Number(val('pos'));m.texts.home[0]=tri('line');m.texts.home[1]=tri('intro')
+ });$('fit').value=model.fit
+}
+function branding(){
+ editBox('Logo and contact details',upload('logo','Full logo, preferably a transparent PNG',model.logo)+upload('leaf','Small icon for the top of the page',model.leaf)+Object.entries({email:'Email',phone:'Phone',donation:'Donation link',instagram:'Instagram',facebook:'Facebook',linkedin:'LinkedIn'}).map(([k,l])=>field(k,l,model.settings[k])).join(''),async m=>{
+ for(const k of Object.keys(m.settings))if(k!=='popup')m.settings[k]=val(k);
+ m.logo=await readPhoto('logo',m.logo);m.leaf=await readPhoto('leaf',m.leaf)
+ })
+}
+function textPage(key){
+ const blocks=model.texts[key];
+ editBox(names[key],(key==='welcome'?'<label><input id="popup" type="checkbox" '+(model.settings.popup?'checked':'')+'>Show on first homepage visit</label>':'')+blocks.map((t,i)=>'<details><summary>'+esc(t[0].slice(0,80))+'</summary>'+trFields('block'+i+'-','English',t,true)+'</details>').join(''),m=>{
+ m.texts[key]=blocks.map((t,i)=>tri('block'+i+'-'));if(key==='welcome')m.settings.popup=$('popup').checked
+ })
+}
+function edit(k,i){
+ const blank=['','',''],isNew=i<0;
+ const a=isNew?{id:k==='photos'?null:({team:'bio',articles:'post',events:'event',courses:'course'})[k]+'-'+crypto.randomUUID(),title:blank,role:blank,name:'',date:blank,alt:'',body:blank,img:''}:model[k][i];
+ const photo=k!=='courses',story=['articles','events'].includes(k);
+ let content=photo?upload('photo',k==='events'?'Event cover':k==='articles'?'Optional image':'Photograph',a.img):'';
+ if(k==='team')content+=field('name','Name',a.name,false,100)+trFields('role','Position',a.role,false,200);
+ else content+=trFields('title',k==='courses'?'Course name':'Title',a.title,false,k==='courses'?100:250);
+ if(k==='photos')content+=field('alt','Photo description',a.alt,false,500);
+ if(story)content+=trFields('date',k==='events'?'Date':'Source and date',a.date,false,150);
+ if(a.parts){
+ content+=a.parts.map((t,j)=>'<details><summary>'+esc(t[0].slice(0,70))+'</summary>'+trFields('pt'+j+'-','Event detail',t,true)+'</details>').join('');
+ content+=a.pictures.map((x,j)=>'<details><summary>Event photo '+(j+1)+'</summary>'+upload('event'+j,'Replace photo',x)+'</details>').join('');
+ }else if(story||k==='team')content+=trFields('body',story?'Text':'Biography',a.body,true);
+ editBox((isNew?'Add ':'Edit ')+groups[k].toLowerCase(),content,async m=>{
+ const item=isNew?{id:a.id}:m[k][i];
+ if(k==='team'){item.name=val('name');item.role=tri('role')}else item.title=tri('title');
+ if(k==='photos')item.alt=val('alt');
+ if(story)item.date=tri('date');
+ if(a.parts){item.parts=a.parts.map((t,j)=>tri('pt'+j+'-'));for(let j=0;j<a.pictures.length;j++)item.pictures[j]=await readPhoto('event'+j,a.pictures[j])}
+ else if(story||k==='team')item.body=tri('body');
+ if(photo){item.img=await readPhoto('photo',a.img);if(!item.img&&k!=='articles')throw Error('Choose a photograph.')}
+ if(isNew)m[k].unshift(item)
+ })
+}
+function alter(k,i,step){
+ if(!step&&!confirm('Remove this item from the draft? The live site changes only when you publish.'))return;
+ guard(async()=>{const m=structuredClone(model),[x]=m[k].splice(i,1);if(step)m[k].splice(i+step,0,x);else if(k==='photos'){m.featured=m.featured.filter(v=>v!==x.id&&v!==null);while(m.featured.length<2)m.featured.push(null)}await save(m)})
+}
+function collection(k){
+ const key=JSON.stringify(k).replaceAll('"','&quot;');
+ return '<div class="actions"><button class="btn" onclick="edit('+key+',-1)">Add '+groups[k].toLowerCase()+'</button>'+(k==='photos'?'<a href="/admin/gallery#impact" target="_blank" rel="noopener">Manage live print prices</a>':'')+'</div><div class="photos">'+model[k].map((x,i)=>{
+ const actions=key+','+i;
+ return '<article class="pad">'+pic(x.img)+'<h3>'+esc(x.name||x.title[0])+'</h3><div class="muted">'+esc(x.role?.[0]||x.date?.[0]||'')+'</div><div class="tools">'+(i?'<button onclick="alter('+actions+',-1)">Earlier</button>':'')+(i<model[k].length-1?'<button onclick="alter('+actions+',1)">Later</button>':'')+'<button class="warn" onclick="alter('+actions+',0)">Remove</button></div><button class="btn outline wide" style="margin-top:12px" onclick="edit('+actions+')">Edit</button></article>'
+ }).join('')+'</div>'
+}
+function textLink(k){return '<button class="row" onclick="textPage(&quot;'+k+'&quot;)"><div>'+names[k]+'</div>'+icon(9)+'</button>'}
+async function go(k){
+ clearTimeout(delay);serial++;tab=k;document.body.classList.remove('open');nav();window.scrollTo(0,0);
+ let body='<h1>'+tabs[k]+'</h1>';
+ if(k===0){$('screen').innerHTML='<p>Loading inbox…</p>';return loadRows()}
+ if(k<=7)body+='<p>'+(k===7?'<a href="/admin/newsletter.csv">Export subscribers as CSV</a>':'Open a submission to review it or leave a private note.')+'</p><div class="actions"><input id="query" type="search" aria-label="Search" placeholder="Search name, email or subject" oninput="search()"><select aria-label="Filter by status" id="filter" onchange="search()" '+(k===7?'hidden':'')+'><option value="">All statuses</option>'+statuses.map(x=>'<option>'+x+'</option>').join('')+'</select></div><article id="results"></article><div class="actions" id="pages"></div>';
+ if(k===8)body+='<div class="columns"><article class="pad">'+pic(model.hero,model.position)+'<h2>'+esc(model.texts.home[0][0])+'</h2><p>'+esc(model.texts.home[1][0])+'</p><button class="btn wide" onclick="home()">Edit photo and introduction</button></article><article>'+'<button class="row" onclick="highlights()">Featured photographs</button>'+textLink('home')+textLink('welcome')+'<button class="row" onclick="branding()">Logo and contact details</button></article></div>';
+ if(k===9)body+='<button class="text wide" onclick="highlights()">Featured photographs and achievements</button><p>Publish new photos before setting prices. Prices are saved directly on the live gallery.</p>'+collection('photos');
+ if(k===10)body+='<p>Each profile controls both the team list and biography page.</p>'+collection('team');
+ if(k===11)body+='<br><h2>Events</h2>'+collection('events')+'<h2>Published articles</h2>'+collection('articles');
+ if(k===12)body+='<p>Branding, contact information and links</p><article class="box pad wide">'+pic(model.logo)+'<h3>'+esc(model.settings.email)+'</h3><p>'+esc(model.settings.phone)+'</p><button class="btn wide" onclick="branding()">Edit settings</button></article>';
+ if(k===13)body+='<p>These are the courses students can choose when registering. Past registrations keep the original course name.</p>'+collection('courses');
+ if(k===14)body+='<p>Select a page to edit its English, Swedish and Dari text.</p><article class="box wide">'+Object.keys(names).map(textLink).join('')+'</article>';
+ if(k===15)body+=historyView();
+ $('screen').innerHTML=body;
+ if(k<8)await loadRows()
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('open')});
+(async()=>{state=await request();model=state.model;await go(0)})()
+</script></body></html>

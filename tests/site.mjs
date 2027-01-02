@@ -20,7 +20,7 @@ const json={'content-type':'application/json'};
 try {
  await start();
  const html=await (await call('/')).text();
- assert.equal(html,readFileSync('public/index.html','utf8'));
+ assert(html.includes('data-photo="1"'));
  for(const m of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new Script(m[1]);
  for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g)){
   if(m[1].startsWith('#'))assert(html.includes('id="'+m[1].slice(1)+'"'),m[1]);
@@ -29,6 +29,7 @@ try {
  assert(!html.includes('Shop student prints'));
  assert(html.includes('Discover their work')&&html.includes('homepage.jpeg'));
  for(const f of readdirSync('public')){
+  if(f==='index.html'){assert.equal(await (await call('/index.html')).text(),html);continue}
   const res=await call('/'+f);
   assert.equal(res.status,200,f);
   assert.deepEqual(Buffer.from(await res.arrayBuffer()),readFileSync('public/'+f));
@@ -53,12 +54,15 @@ try {
   addEventListener:(type,fn)=>{handler=fn},reportValidity:()=>true,reset:()=>{reset=true}
  };
  const script=html.slice(html.indexOf('const signup='),html.indexOf('})();</script>',html.indexOf('const signup=')));
- new Script(script).runInNewContext({document:{querySelector:()=>form,getElementById:()=>status,documentElement:{lang:'en'}},AbortSignal,
+ const receipts=[];
+ new Script(script).runInNewContext({window:{jvReceipt:type=>receipts.push(type)},document:{querySelector:()=>form,getElementById:()=>status,documentElement:{lang:'en'}},AbortSignal,
   fetch:(path,opts)=>{if(offline)throw Error();return call(path,opts.headers,opts.method,opts.body)}});
  await handler({preventDefault(){}});
  assert(!reset&&!button.disabled&&status.textContent.includes('try again'));
+ assert.deepEqual(receipts,[]);
  offline=false;
  await handler({preventDefault(){}});
+ assert.deepEqual(receipts,['newsletter']);
  assert(reset&&!button.disabled&&status.textContent.includes('Thank you'));
  assert.equal((await submit('Duplicate','ABC@example.org')).status,201);
  await stop();await start();
@@ -84,7 +88,7 @@ try {
  const msg=new FormData();msg.set('id',randomUUID());msg.set('message','سلام');msg.append('files',new Blob(['%PDF-1.4 test']),'test.pdf');
  assert.equal((await call('/api/letters',{},'POST',msg)).status,201);
  await stop();await start();
- const dashboard=await (await call('/admin/',auth)).text();
+ const dashboard=await (await call('/admin/?tab=contact_messages',auth)).text();
  assert(dashboard.includes('300 SEK')&&dashboard.includes('&lt;message&gt;'));
  const letters=await (await call('/admin/?tab=student_letters',auth)).text();
  const file=letters.match(/href="(\/admin\/files\/[^"]+)"/)[1];

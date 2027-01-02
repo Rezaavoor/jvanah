@@ -1,3 +1,5 @@
+import {absoluteAssets} from './render.js';
+import {manager as makeCMS} from './manage.js';
 import {createServer} from 'node:http';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync,readdirSync,mkdirSync,writeFileSync,rmSync,statSync,createReadStream} from 'node:fs';
@@ -56,6 +58,8 @@ function serve(req,res,file,privateFile=false){
 }
 export function application({data,secret='',origin=''}){
  const {db,DB,BUCKET,privatePath}=store(resolve(data));
+ const cms=makeCMS(db);
+ const panel=readFileSync(new URL('./admin.html',import.meta.url),'utf8');
  const expected=Buffer.from('Basic '+Buffer.from('admin:'+secret).toString('base64'));
  const server=createServer(async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');
@@ -69,30 +73,43 @@ export function application({data,secret='',origin=''}){
    const url=new URL(req.url,'http://localhost'),path=url.pathname,read=['HEAD','GET'].includes(req.method);
    if(path==='/health')return stop(200,'OK');
    const manager=path==='/admin'||path.startsWith('/admin/');
+   const json=data=>{res.setHeader('content-type','application/json; charset=utf-8');res.end(JSON.stringify(data))};
+   const media=()=>{
+    const file=cms.media(path.split('/').pop(),manager);
+    if(!file)return stop(404);
+    res.setHeader('Content-Security-Policy',"default-src 'none'; sandbox");
+    res.setHeader('Content-Type',file.kind);
+    res.end(file.bytes);
+   };
+   if(read&&path.startsWith('/media/'))return media();
    if(manager){
     if(secret.length<20)return stop(404);
     const got=Buffer.from(req.headers.authorization||'');
     if(got.length!==expected.length||!timingSafeEqual(got,expected)){
      res.setHeader('WWW-Authenticate','Basic realm="JVANAH private", charset="UTF-8"');return stop(401,'Sign in to continue.');
     }
-    res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
+    res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
     if(read){
-     if(path==='/admin'||path==='/admin/')return html(inbox(db,url.searchParams));
+     if(path==='/admin'||path==='/admin/')return html(url.searchParams.has('tab')?inbox(db,url.searchParams):panel);
+     if(path==='/admin/manage')return json(cms.get(url));
+     if(path.startsWith('/admin/media/'))return media();
+     if(path==='/admin/preview')return html(absoluteAssets(cms.preview()).replace('<head>','<head><style>body:after{content:"Draft preview";position:fixed;bottom:6px;right:6px;background:#164332;color:white;padding:5px 12px;border-radius:6px;pointer-events:none;z-index:9999}</style>').replace('</body>',`<script>document.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();alert('Preview only. Nothing sent.')},true);</script></body>`));
      if(path==='/admin/newsletter.csv'){
       res.setHeader('Content-Type','text/csv; charset=utf-8');
       res.setHeader('Content-Disposition','attachment; filename="JVANAH-subscribers.csv"');
       return res.end(csv(db));
      }
-     if(path==='/admin/gallery')return html(readFileSync(join(web,'index.html'),'utf8').replace('<head>','<head><base href="/">').replaceAll("fetch('/api/print-options'","fetch('/admin/api/print-options'"));
+     if(path==='/admin/gallery')return html(absoluteAssets(cms.site()).replaceAll("fetch('/api/print-options'","fetch('/admin/api/print-options'"));
      if(path.startsWith('/admin/files/')){
       const key=path.slice('/admin/files/'.length);
       return upload.test(key)?serve(req,res,privatePath(key),true):stop(404);
      }
     }
-    if(path!=='/admin/api/print-options'&&!/^\/admin\/unsubscribe\/[a-f0-9-]{36}$/.test(path))return stop(404);
+    if(path!=='/admin/manage'&&path!=='/admin/api/print-options'&&!/^\/admin\/unsubscribe\/[a-f0-9-]{36}$/.test(path))return stop(404);
    }
    if(!manager&&read&&(path==='/'||assets.has(path))){
     res.setHeader('Cache-Control','no-cache');
+    if(path==='/'||path==='/index.html')return html(cms.site());
     return serve(req,res,assets.get(path==='/'?'/index.html':path));
    }
    if(!manager&&!path.startsWith('/api/'))return stop(404);
@@ -105,7 +122,7 @@ export function application({data,secret='',origin=''}){
     res.writeHead(303,{Location:'/admin/?tab=newsletter_subscribers'});return res.end();
    }
    const apiPath=manager?'/api/print-options':path;
-   const limit=['/api/student','/api/letters'].includes(apiPath)?16*1024*1024:12000;
+   const limit=path==='/admin/manage'?6000000:['/api/student','/api/letters'].includes(apiPath)?16*1024*1024:12000;
    let body;
    if(!read){
     if(Number(req.headers['content-length'])>limit)return stop(413);
@@ -113,12 +130,16 @@ export function application({data,secret='',origin=''}){
     for await(const chunk of req){total+=chunk.length;if(total>limit)return stop(413);chunks.push(chunk)}
     body=Buffer.concat(chunks);
    }
+   if(path==='/admin/manage'){
+    if(req.method!=='POST')return stop(405);
+    return json(cms.post(body,req.headers['content-type']));
+   }
    const headers={'content-type':req.headers['content-type']||'',origin:site};
-   const result=await api.fetch(new Request(site+apiPath,{method:req.method,headers,body}),{manager,DB,BUCKET});
+   const result=await api.fetch(new Request(site+apiPath,{method:req.method,headers,body}),{manager,DB,BUCKET,names:cms.names(),courses:cms.courses()});
    res.writeHead(result.status,Object.fromEntries(result.headers));
    if(!result.body||req.method==='HEAD')return res.end();
    Readable.fromWeb(result.body).pipe(res);
-  }catch{if(res.headersSent)res.destroy();else stop(500,'Request could not be completed.')}
+  }catch(e){if(e.http)return stop(e.http,e.message);if(res.headersSent)res.destroy();else stop(500,'Request could not be completed.')}
  });
  server.on('close',()=>db.close());
  return server;
